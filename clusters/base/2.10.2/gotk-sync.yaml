@@ -9,8 +9,6 @@ spec:
   url: https://github.com/Infra-26a/gitops-platform.git
   ref:
     branch: main
-  secretRef:
-    name: flux-system # the GitHub token. Not needed if this repo is public
 ---
 # The folder that Flux applies. Each cluster changes the path in its patch.yaml
 apiVersion: kustomize.toolkit.fluxcd.io/v1
