@@ -1,0 +1,13 @@
+# Tells Flux to install podinfo in this cluster
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./infrastructure/dev/dev-eks-us-east-1/podinfo
+  prune: true # deleted from Git = deleted from the cluster
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

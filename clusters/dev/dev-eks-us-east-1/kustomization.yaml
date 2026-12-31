@@ -1,0 +1,8 @@
+# Everything Flux runs in this cluster
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base/2.10.2 # Flux version
+  - podinfo.yaml
+patches:
+  - path: patch.yaml

@@ -1,0 +1,8 @@
+# Where the chart is downloaded from
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: podinfo
+spec:
+  interval: 24h
+  url: https://stefanprodan.github.io/podinfo
