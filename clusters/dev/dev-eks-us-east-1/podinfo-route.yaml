@@ -1,0 +1,16 @@
+# Temporary dev route for testing the shared Gateway.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: podinfo-route
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./infrastructure/dev/dev-eks-us-east-1/networking/podinfo-route
+  prune: true
+  dependsOn:
+    - name: istio-gateway
+    - name: podinfo
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
