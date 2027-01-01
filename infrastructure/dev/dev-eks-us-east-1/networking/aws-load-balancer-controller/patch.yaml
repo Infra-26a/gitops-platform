@@ -1,0 +1,9 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: aws-load-balancer-controller
+spec:
+  values:
+    clusterName: dev-eks-us-east-1
+    region: us-east-1
+    vpcId: vpc-055e6f37239606bdd

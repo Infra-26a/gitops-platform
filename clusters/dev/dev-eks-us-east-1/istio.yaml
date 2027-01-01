@@ -1,0 +1,17 @@
+# Gateway API definitions must be available when Istiod starts.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: istio
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./infrastructure/dev/dev-eks-us-east-1/networking/istio
+  dependsOn:
+    - name: gateway-api
+  prune: true
+  wait: true
+  timeout: 10m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

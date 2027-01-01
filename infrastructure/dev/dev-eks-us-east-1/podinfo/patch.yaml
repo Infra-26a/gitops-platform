@@ -8,3 +8,11 @@ spec:
     replicaCount: 1 # one copy is enough for dev
     ui:
       message: Hello from dev
+---
+# Allow the temporary HTTPRoute to attach to the shared Gateway.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: podinfo
+  labels:
+    gateway-access: public
