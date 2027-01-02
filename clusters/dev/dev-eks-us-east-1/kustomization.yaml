@@ -10,5 +10,6 @@ resources:
   - istio-gateway.yaml
   - podinfo-route.yaml
   - external-dns.yaml
+  - cert-manager.yaml
 patches:
   - path: patch.yaml
