@@ -1,0 +1,30 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: aws-load-balancer-controller
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: aws-load-balancer-controller
+      version: "3.8.0"
+      sourceRef:
+        kind: HelmRepository
+        name: eks
+  upgrade:
+    crds: CreateReplace
+  values:
+    serviceAccount:
+      create: false
+      name: aws-load-balancer-controller
+    # Only explicitly selected Services should request an AWS NLB.
+    enableServiceMutatorWebhook: false
+    createIngressClassResource: false
+    ingressClassParams:
+      create: false
+    # Istio manages Gateway API and generates the LoadBalancer Service.
+    controllerConfig:
+      featureGates:
+        ALBGatewayAPI: false
+        NLBGatewayAPI: false
+        GatewayListenerSet: false

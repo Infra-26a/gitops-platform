@@ -1,0 +1,9 @@
+# Keep one control plane replica in dev.
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: istiod
+spec:
+  values:
+    autoscaleEnabled: false
+    replicaCount: 1

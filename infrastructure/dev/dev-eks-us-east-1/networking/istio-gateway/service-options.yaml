@@ -1,0 +1,14 @@
+# Istio applies this patch to its generated Service. Keep the status port off the NLB.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: public-gateway-service
+  namespace: istio-ingress
+data:
+  service: |
+    spec:
+      type: LoadBalancer
+      loadBalancerClass: service.k8s.aws/nlb
+      ports:
+        - port: 15021
+          $patch: delete
