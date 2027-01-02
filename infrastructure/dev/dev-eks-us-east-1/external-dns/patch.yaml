@@ -1,0 +1,16 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: external-dns
+spec:
+  values:
+    domainFilters:
+      - infra26a.com
+
+    txtOwnerId: dev-eks-us-east-1
+
+    sources:
+      - gateway-httproute
+
+    extraArgs:
+      aws-zone-type: public

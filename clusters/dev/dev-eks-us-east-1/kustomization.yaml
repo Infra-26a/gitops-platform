@@ -9,5 +9,6 @@ resources:
   - aws-load-balancer-controller.yaml
   - istio-gateway.yaml
   - podinfo-route.yaml
+  - external-dns.yaml
 patches:
   - path: patch.yaml
