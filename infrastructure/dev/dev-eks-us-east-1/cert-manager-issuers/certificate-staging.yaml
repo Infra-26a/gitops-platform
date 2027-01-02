@@ -1,0 +1,14 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: podinfo-staging
+  namespace: cert-manager
+spec:
+  secretName: podinfo-staging-tls
+
+  issuerRef:
+    name: letsencrypt-staging
+    kind: ClusterIssuer
+
+  dnsNames:
+    - podinfo.infra26a.com

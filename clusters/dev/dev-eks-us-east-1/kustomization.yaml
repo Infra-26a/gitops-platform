@@ -11,5 +11,6 @@ resources:
   - podinfo-route.yaml
   - external-dns.yaml
   - cert-manager.yaml
+  - cert-manager-issuers.yaml
 patches:
   - path: patch.yaml
